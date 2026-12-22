@@ -1,1 +1,0 @@
-Add future retailer photographs to this folder. Update script.js shop image paths to display them.
