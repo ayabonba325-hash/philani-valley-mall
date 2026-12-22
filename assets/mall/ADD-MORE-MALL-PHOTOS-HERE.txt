@@ -1,0 +1,1 @@
+Add future mall photographs to this folder. Update gallery.html to display them.
