@@ -25,3 +25,35 @@ if(directory){
 const toggle=document.querySelector(".menu-toggle"), links=document.querySelector(".links");
 if(toggle&&links)toggle.addEventListener("click",()=>links.classList.toggle("open"));
 document.querySelectorAll(".year").forEach(el=>el.textContent=new Date().getFullYear());
+
+
+// Gallery category filters and accessible image lightbox.
+const galleryFilters = document.querySelectorAll('[data-gallery-filter]');
+const galleryItems = document.querySelectorAll('.gallery-item[data-gallery-category]');
+galleryFilters.forEach(button => button.addEventListener('click', () => {
+  const category = button.dataset.galleryFilter;
+  galleryFilters.forEach(item => item.classList.toggle('active', item === button));
+  galleryItems.forEach(item => {
+    item.classList.toggle('is-hidden', category !== 'all' && item.dataset.galleryCategory !== category);
+  });
+}));
+const lightbox = document.getElementById('galleryLightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const closeLightbox = () => {
+  if (!lightbox) return;
+  lightbox.classList.remove('open');
+  lightbox.setAttribute('aria-hidden', 'true');
+  if (lightboxImage) lightboxImage.src = '';
+};
+document.querySelectorAll('.gallery-open').forEach(button => button.addEventListener('click', () => {
+  if (!lightbox || !lightboxImage) return;
+  lightboxImage.src = button.dataset.fullImage;
+  lightboxImage.alt = button.dataset.imageAlt || 'Philani Valley Mall gallery photograph';
+  lightbox.classList.add('open');
+  lightbox.setAttribute('aria-hidden', 'false');
+}));
+if (lightbox) {
+  lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+  lightbox.querySelector('.lightbox-close')?.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); });
+}
